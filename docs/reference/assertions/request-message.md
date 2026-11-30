@@ -7,11 +7,11 @@ myst:
 (reference-assertions-request-message)=
 # request-message
 
-The request-message assertion is used to trigger an action on Snapd. It can be delivered to Snapd in a variety of ways, such as through the Snap Store. 
+The request-message assertion is used to trigger an action on Snapd. It can be delivered to Snapd in a variety of ways, such as through the Snap Store.
 
 The first supported use case is remote configuration of a device's {ref}`confdb <reference-assertions-confdb-schema>`, enabled by the use of a {ref}`confdb-control assertion <reference-assertions-confdb-control>`.
 
-For every request-message that snapd processes, it generates a corresponding {ref}`response-message assertion <reference-assertions-response-message>`.
+For every request-message that Snapd processes, it generates a corresponding {ref}`response-message assertion <reference-assertions-response-message>`.
 
 ## request-message assertion fields
 
@@ -44,7 +44,7 @@ sign-key-sha3-384: <key id>        # Encoded key id of signing key
 - **`message-id`** (*required*)
     An alphanumeric string of 4 to 16 characters, ideally random so that it's unique among the account's messages, optionally followed by a sequence number in the format `-<N>`. See the {ref}`Sequencing <reference-assertions-request-message-sequencing>` section for details.
 - **`message-kind`** (*required*)
-    The kind of message, which determines the snapd subsystem that handles it and the format of the body. Currently, only `confdb` is supported.
+    The kind of message, which determines the Snapd subsystem that handles it and the format of the body. Currently, only `confdb` is supported.
 - **`devices`** (*required*)
     A list of the devices the message is addressed to, each in the format `<serial>.<model>.<brand-id>`. See the {ref}`Addressing devices <reference-assertions-request-message-devices>` section for details.
 - **`valid-since`** (*required*)
@@ -70,7 +70,7 @@ The `message-id` numbers increase strictly monotonically, starting at 1. A messa
 
 If a message in a sequence is missing, Snapd queues the later messages and waits for the missing message until the sequence is evicted and all pending messages in that sequence are discarded.
 
-Different sequences are applied independently, so a sequence that's blocked waiting for a missing message doesn't affect the messages in other sequences.
+Different sequences are processed independently. A sequence that's blocked while waiting for missing messages doesn't affect the processing of messages in other sequences.
 
 (reference-assertions-request-message-validation)=
 ## Validation
@@ -79,21 +79,21 @@ Snapd first decodes each request message it receives. A malformed message, one t
 
 Snapd then validates the decoded message. It checks its signature, whether it's addressed to the device, and whether it's within its validity window, which is the time between `valid-since` and `valid-until`. The subsystem handling the message then validates the payload. A message that fails validation is rejected, and Snapd responds with status `rejected`.
 
-If the operator isn't authorized to perform the action, snapd responds with status `unauthorized` instead.
+If the operator isn't authorized to perform the action, Snapd responds with status `unauthorized` instead.
 
-If a message in a sequence doesn't get a `success` response, whether it's rejected, unauthorized, or fails with an error, snapd evicts the sequence and discards the remaining messages. If more messages for the same sequence are received, the same process is repeated.
+If a message in a sequence doesn't get a `success` response, whether it's rejected, unauthorized, or fails with an error, Snapd evicts the sequence and discards the remaining messages. Messages for the same sequence that arrive later are treated as a new sequence: one numbered 1 restarts it, and any other waits for the messages before it.
 
 (reference-assertions-request-message-confdb)=
 ## Confdb messages
 
 Messages with the `confdb` kind let operators read and change the configuration of a device's confdb. Their body is a JSON object.
 
-Snapd authorizes a confdb message against the device's {ref}`confdb-control assertion <reference-assertions-confdb-control>`. The operator must have been delegated control of the view in the message, and the message must be signed with a method that the delegation allows. Messages signed on an operator's behalf by the Store (the `store` {ref}`authentication method <reference-assertions-confdb-control-authentications>`) aren't yet supported, and snapd responds to them with status `unauthorized`.
+Snapd authorizes a confdb message against the device's {ref}`confdb-control assertion <reference-assertions-confdb-control>`. The assertion must delegate control of the view in the message to the operator, and the message must be signed with a method that the delegation allows. Messages signed on an operator's behalf by the Store (the `store` {ref}`authentication method <reference-assertions-confdb-control-authentications>`) aren't supported yet, and Snapd responds to them with status `unauthorized`.
 
 (reference-assertions-request-message-get)=
 ### Read configuration (`get`)
 
-The `get` action reads configuration from a confdb. The body has the following fields:
+The `get` action reads configuration from the confdb view specified in the body, which has the following fields:
 
 ```text
 {
@@ -119,12 +119,12 @@ The `get` action reads configuration from a confdb. The body has the following f
 - **`constraints`** (*optional*)
     A JSON object holding values used to constrain parameters, keyed by the parameter names. Used to filter data according to the placeholders and field filters in the matched requests.
 
-If successful, Snapd will respond with status `success` and a body with the values that were read. See {ref}`response-message <reference-assertions-response-message>`.
+If successful, Snapd responds with status `success` and a body with the values that were read. See {ref}`response-message <reference-assertions-response-message>`.
 
 (reference-assertions-request-message-set)=
 ### Change configuration (`set`)
 
-The `set` action changes configuration in a confdb. The body has the following fields:
+The `set` action changes configuration in the confdb view specified in the body, which has the following fields:
 
 ```text
 {

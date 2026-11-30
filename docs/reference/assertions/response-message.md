@@ -39,14 +39,14 @@ sign-key-sha3-384: <key id>        # Encoded key id of signing key
 - **`timestamp`** (*required*)
     The time at which the response was signed, in RFC 3339 format.
 - **`body`** (*optional*)
-    The response payload. The subsystem, or snapd itself, that created the response sets its format.
+    The response payload. The subsystem, or Snapd itself, that created the response sets its format. See the {ref}`Confdb messages <reference-assertions-response-message-confdb>` and {ref}`Errors <reference-assertions-response-message-errors>` sections for details.
 
-Like {ref}`confdb-control<reference-assertions-confdb-control>`, response-message has no `authority-id` header. The device is its own authority: Snapd generates each response-message and signs it with the device key.
+Like {ref}`confdb-control <reference-assertions-confdb-control>`, response-message has no `authority-id` header. The device is its own authority: Snapd generates each response-message and signs it with the device key.
 
 (reference-assertions-response-message-status)=
 ### Status
 
-The `status` header gives a broad categorization of the outcome:
+The `status` header gives a broad classification of the outcome:
 
 - **`success`**
     The message was processed successfully.
@@ -57,23 +57,20 @@ The `status` header gives a broad categorization of the outcome:
 - **`rejected`**
     The message failed validation. See {ref}`Validation <reference-assertions-request-message-validation>` in the request-message reference.
 
-## Body
+(reference-assertions-response-message-confdb)=
+## Confdb messages
 
-### Confdb messages
-
-The body of a response to a {ref}`get action <reference-assertions-request-message-get>` is a JSON object with the values that were read. If the request specified `keys`, each key in `values` is a path from the request, and its value is the data found there, which can be a nested object:
+The body of a response to a {ref}`get action <reference-assertions-request-message-get>` is a JSON object with the values that were read:
 
 ```text
 {
-  "values": {
-    "<key-1>": <value-1>,
-    "<key-2>": <value-2>,
-    ...
-  }
+  "values": { ... }
 }
 ```
 
-If the request specified no `keys`, `values` is instead a single object holding all the data that the view exposes.
+If the request specified `keys`, each key in `values` is one of them, and its value is the data found at that path, which can be a nested object.
+
+If the request specified no `keys`, `values` holds all the data that the view exposes.
 
 The body of a successful response to a {ref}`set action <reference-assertions-request-message-set>` is an empty JSON object:
 
@@ -81,9 +78,10 @@ The body of a successful response to a {ref}`set action <reference-assertions-re
 {}
 ```
 
-### Errors
+(reference-assertions-response-message-errors)=
+## Errors
 
-When the status is `error`, `unauthorized`, or `rejected`, the body is a JSON object with a `message` and, optionally, an error `kind`:
+When the `status` header is `error`, `unauthorized`, or `rejected`, the `body` is a JSON object with a `message` and, optionally, an error `kind`. This is the same for any request, whether it's a `get` or a `set`:
 
 ```text
 {
