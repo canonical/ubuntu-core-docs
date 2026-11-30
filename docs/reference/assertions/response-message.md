@@ -7,9 +7,9 @@ myst:
 (reference-assertions-response-message)=
 # response-message
 
-For every {ref}`request-message <reference-assertions-request-message>` that snapd processes, there's a corresponding response-message assertion. It reports the outcome of the request, and its body carries the payload, if any. For example, the response to a confdb `get` carries the values that were read.
+For every {ref}`request-message <reference-assertions-request-message>` that Snapd processes, there's a corresponding response-message assertion. It reports the outcome of the request, and its body carries the payload, if any. For example, the response to a confdb `get` carries the values that were read.
 
-## Fields
+## response-message assertion fields
 
 The format of the response-message assertion is as follows:
 
@@ -35,16 +35,16 @@ sign-key-sha3-384: <key id>        # Encoded key id of signing key
 - **`device`** (*required*)
     The device that processed the request and signed this response, in the format `<serial>.<model>.<brand-id>`.
 - **`status`** (*required*)
-    The outcome of processing the message. See {ref}`Status <reference-assertions-response-message-status>` below.
+    The outcome of processing the message. See the {ref}`Status <reference-assertions-response-message-status>` section for details.
 - **`timestamp`** (*required*)
     The time at which the response was signed, in RFC 3339 format.
 - **`body`** (*optional*)
     The response payload. The subsystem, or snapd itself, that created the response sets its format.
 
-Like confdb-control, response-message has no `authority-id` header. The device is its own authority: snapd generates each response-message and signs it with the device key.
+Like {ref}`confdb-control<reference-assertions-confdb-control>`, response-message has no `authority-id` header. The device is its own authority: Snapd generates each response-message and signs it with the device key.
 
 (reference-assertions-response-message-status)=
-## Status
+### Status
 
 The `status` header gives a broad categorization of the outcome:
 

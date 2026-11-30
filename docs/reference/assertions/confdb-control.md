@@ -60,7 +60,7 @@ Operators manage the device by sending it signed confdb {ref}`request messages <
 
 - **`operator-key`**
     Messages must be signed with the operator's own private key(s).
-- **`store`**
+- **`store`** (*not supported*)
     The operator delegates signing authority to the Snap Store, which signs messages using its own key(s). This method isn't yet supported: snapd responds to a message signed by the Store with status `unauthorized`.
 
 Multiple methods can be listed, in which case a message signed by any of them is accepted.

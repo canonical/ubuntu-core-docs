@@ -7,11 +7,13 @@ myst:
 (reference-assertions-request-message)=
 # request-message
 
-The request-message assertion is used to trigger an action on snapd. It can be delivered to snapd in a variety of ways, such as through the Snap Store. The first supported use case is remote configuration of a device's {ref}`confdb <reference-assertions-confdb-schema>`, for operators the device has delegated control to through a {ref}`confdb-control assertion <reference-assertions-confdb-control>`.
+The request-message assertion is used to trigger an action on Snapd. It can be delivered to Snapd in a variety of ways, such as through the Snap Store. 
+
+The first supported use case is remote configuration of a device's {ref}`confdb <reference-assertions-confdb-schema>`, enabled by the use of a {ref}`confdb-control assertion <reference-assertions-confdb-control>`.
 
 For every request-message that snapd processes, it generates a corresponding {ref}`response-message assertion <reference-assertions-response-message>`.
 
-## Fields
+## request-message assertion fields
 
 The format of the request-message assertion is as follows:
 
@@ -40,11 +42,11 @@ sign-key-sha3-384: <key id>        # Encoded key id of signing key
 - **`authority-id`** (*required*)
     The account ID of the signer. When the message is signed with the operator's own key, this is the same as `account-id`.
 - **`message-id`** (*required*)
-    An alphanumeric string of 4 to 16 characters, ideally random so that it's unique among the account's messages, optionally followed by a sequence number in the format `-<N>`. See {ref}`Sequencing <reference-assertions-request-message-sequencing>` below.
+    An alphanumeric string of 4 to 16 characters, ideally random so that it's unique among the account's messages, optionally followed by a sequence number in the format `-<N>`. See the {ref}`Sequencing <reference-assertions-request-message-sequencing>` section for details.
 - **`message-kind`** (*required*)
     The kind of message, which determines the snapd subsystem that handles it and the format of the body. Currently, only `confdb` is supported.
 - **`devices`** (*required*)
-    A list of the devices the message is addressed to, each in the format `<serial>.<model>.<brand-id>`. See {ref}`Addressing devices <reference-assertions-request-message-devices>` below.
+    A list of the devices the message is addressed to, each in the format `<serial>.<model>.<brand-id>`. See the {ref}`Addressing devices <reference-assertions-request-message-devices>` section for details.
 - **`valid-since`** (*required*)
     The time from which the message can be applied, in RFC 3339 format.
 - **`valid-until`** (*required*)
@@ -52,7 +54,7 @@ sign-key-sha3-384: <key id>        # Encoded key id of signing key
 - **`timestamp`** (*required*)
     The time at which the message was signed, in RFC 3339 format.
 - **`body`** (*required*)
-    The message payload, which must not be empty. The subsystem that handles the message sets its format. See {ref}`Confdb messages <reference-assertions-request-message-confdb>` below.
+    The message payload, which must not be empty. The subsystem that handles the message sets its format. See the {ref}`Confdb messages <reference-assertions-request-message-confdb>` section for details.
 
 (reference-assertions-request-message-devices)=
 ## Addressing devices
@@ -62,20 +64,20 @@ Request messages are addressed to specific devices to ensure that a message is o
 (reference-assertions-request-message-sequencing)=
 ## Sequencing
 
-If request messages should only be applied in a certain order, the operator can enforce this by sequencing them. Messages within the same sequence share the same random ID, which is followed by the message's number in the sequence in the `message-id` header, for example `7f3a9c21-1`, `7f3a9c21-2` and `7f3a9c21-3`.
+If request messages should only be applied in a certain order, the operator can enforce this by sequencing them. Messages within the same sequence share the same random ID, followed by the message's number in the `message-id` header, for example `7f3a9c21-1`, `7f3a9c21-2` and `7f3a9c21-3`.
 
-The sequence number is strictly monotonically increasing, starting at 1. A message with sequence number *N* can only be applied if message *N-1* has already been applied successfully.
+The `message-id` numbers increase strictly monotonically, starting at 1. A message with number *N* can only be applied if message *N-1* has already been applied successfully.
 
-If a message in a sequence is missing, snapd queues the later messages and waits for the missing message until the sequence is evicted, after which all pending messages in that sequence are discarded.
+If a message in a sequence is missing, Snapd queues the later messages and waits for the missing message until the sequence is evicted and all pending messages in that sequence are discarded.
 
 Different sequences are applied independently, so a sequence that's blocked waiting for a missing message doesn't affect the messages in other sequences.
 
 (reference-assertions-request-message-validation)=
 ## Validation
 
-Snapd first decodes each request message it receives. A malformed message, one that isn't a well-formed request-message assertion, is dropped: snapd acknowledges it but doesn't process it, and sends no response.
+Snapd first decodes each request message it receives. A malformed message, one that isn't a well-formed request-message assertion, is dropped: Snapd acknowledges it but doesn't process it, and sends no response.
 
-Snapd then validates the decoded message. It checks its signature, whether it's addressed to the device, and whether it's within its validity window, which is the time between `valid-since` and `valid-until`. The subsystem handling the message then validates the payload. A message that fails validation is rejected, and snapd responds with a response-message with status `rejected`.
+Snapd then validates the decoded message. It checks its signature, whether it's addressed to the device, and whether it's within its validity window, which is the time between `valid-since` and `valid-until`. The subsystem handling the message then validates the payload. A message that fails validation is rejected, and Snapd responds with status `rejected`.
 
 If the operator isn't authorized to perform the action, snapd responds with status `unauthorized` instead.
 
@@ -89,7 +91,7 @@ Messages with the `confdb` kind let operators read and change the configuration 
 Snapd authorizes a confdb message against the device's {ref}`confdb-control assertion <reference-assertions-confdb-control>`. The operator must have been delegated control of the view in the message, and the message must be signed with a method that the delegation allows. Messages signed on an operator's behalf by the Store (the `store` {ref}`authentication method <reference-assertions-confdb-control-authentications>`) aren't yet supported, and snapd responds to them with status `unauthorized`.
 
 (reference-assertions-request-message-get)=
-### Get
+### Read configuration (`get`)
 
 The `get` action reads configuration from a confdb. The body has the following fields:
 
@@ -117,10 +119,10 @@ The `get` action reads configuration from a confdb. The body has the following f
 - **`constraints`** (*optional*)
     A JSON object holding values used to constrain parameters, keyed by the parameter names. Used to filter data according to the placeholders and field filters in the matched requests.
 
-If successful, the response-message has status `success` and a body with the values that were read. See {ref}`response-message <reference-assertions-response-message>`.
+If successful, Snapd will respond with status `success` and a body with the values that were read. See {ref}`response-message <reference-assertions-response-message>`.
 
 (reference-assertions-request-message-set)=
-### Set
+### Change configuration (`set`)
 
 The `set` action changes configuration in a confdb. The body has the following fields:
 
@@ -146,7 +148,7 @@ The `set` action changes configuration in a confdb. The body has the following f
 - **`values`** (*required*)
     A JSON object mapping dotted configuration paths to the JSON values to set. A value can be `null` to unset the configuration.
 
-If successful, the response-message has status `success` and an empty JSON object as its body.
+If successful, Snapd responds with status `success` and an empty JSON object as its body.
 
 (reference-assertions-request-message-example)=
 ## Example assertion
@@ -182,7 +184,7 @@ sign-key-sha3-384: BWDEoaqyr25nF5SNCvEv2v7QnM9QsfCc0PBMYD_i2NGSQ32EF2d4D0hqUel3m
 AcLBUgQAAQoABgUCWCIWcgAAReg...
 ```
 
-A second message in the same sequence reads the settings back. Its `message-id` is `c4e9b7a2-2`, so snapd only applies it once `c4e9b7a2-1` has been applied successfully. Its body is:
+A second message in the same sequence reads the settings back. Its `message-id` is `c4e9b7a2-2`, so Snapd only applies it once `c4e9b7a2-1` has been applied successfully. Its body is:
 
 ```json
 {
