@@ -1,0 +1,28 @@
+name: JSON and YAML example checks
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/code-example-checks.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.github/workflows/code-example-checks.yml'
+  workflow_dispatch:
+
+jobs:
+  check-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install syntax checker dependencies
+        run: python -m pip install 'markdown-it-py>=3,<5' 'PyYAML>=6,<7'
+      - name: Test syntax checker
+        run: python -m unittest discover -s docs/.sphinx -p 'test_check_code_examples.py'
+      - name: Check examples
+        run: python docs/.sphinx/check_code_examples.py

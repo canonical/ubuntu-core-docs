@@ -1,0 +1,6 @@
+# Existing parse failures, keyed by fence opening line and error message.
+# Review and remove entries when their examples are corrected. A changed or
+# new parse error fails CI rather than being hidden by an old baseline entry.
+how-to-guides/manage-ubuntu-core/create-a-recovery-system-from-the-api.md:38 | JSON: Illegal trailing comma before end of object
+reference/assertions/model.md:34 | YAML: could not find expected ':'
+reference/gadget-snap-format.md:202 | YAML: expected <block end>, but found '<scalar>'
