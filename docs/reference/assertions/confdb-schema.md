@@ -20,8 +20,8 @@ The format of the confdb-schema assertion is as follows:
 
 ```yaml
 type:         confdb-schema
-account-id:   <authority account-id>
-authority-id: <account-id>
+account-id:   <account-id>
+authority-id: <authority account-id>
 name:         <confdb-schema name>
 summary:      <description of schema>
 views:
