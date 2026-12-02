@@ -171,7 +171,7 @@ sudo snap install --dangerous ./rabbitmq-docker-guide_demo_amd64.snap
 ```
 The [`--dangerous`](https://snapcraft.io/docs/explanation/snap-development/install-modes/#dangerous-mode) flag is set because this is a locally built, unsigned snap.
 
-Connect the following [interfacess](https://snapcraft.io/docs/interfaces):
+Connect the following [interfaces](https://snapcraft.io/docs/interfaces):
 ```shell
 # For access to Docker Daemon
 sudo snap connect rabbitmq-docker-guide:docker docker:docker-daemon
@@ -417,4 +417,3 @@ The companion snap can be extended to take care of many other requirements inclu
 Apart from installing the snap, we performed a few manual operations on target such as for interface connections and setting snap configuration options. This went against our initial goal of deploying the application without manual interaction. Ubuntu Core leverages other tools and services to automate such operations. These include Ubuntu Core {ref}`image creation <ref-index-build-your-first-image>` with custom snaps, [gadget snaps](https://snapcraft.io/docs/the-gadget-snap) for adding default configurations and connections into the image, and {ref}`dedicated snap stores <ref-dedicated-snap-store_dedicated-snap-store>` with deployment-specific interface auto-connection assertions.
 
 The created snap and its future revisions can be published to a snap store to allow remote deployment and OTA updates of the Docker container.
-

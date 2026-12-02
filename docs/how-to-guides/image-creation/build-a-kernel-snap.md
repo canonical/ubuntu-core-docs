@@ -13,7 +13,7 @@ when building a {ref}`custom image <how-to-guides-image-creation-add-custom-snap
 The snap can be updated but it cannot be swapped for a different kernel snap.
 
 Canonical publishes several kernel snaps, including ones for certified public
-clouds, realtime, and general purpose devices such as x86_64 machines and the
+clouds, real-time, and general purpose devices such as x86_64 machines and the
 Raspberry Pi.
 
 A custom Linux kernel build allows for device-specific configuration and
