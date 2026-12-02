@@ -20,6 +20,7 @@ Renesas RZ/G2L installation is accomplished in two stages; with the first stage 
 In addition to having a basic understanding of Linux, including running commands from the terminal, you will need the following:
 
 For the used to write the images:
+
 - [Ubuntu 24.04 LTS](https://releases.ubuntu.com/24.04/) or later installed
 - Internet connectivity
 - 10GB of free storage space
@@ -29,6 +30,7 @@ For the used to write the images:
 - An {ref}`Ubuntu SSO account with associated SSH keys <how-to-guides-manage-ubuntu-core-use-ubuntu-one-ssh>`.
 
 The target device:
+
 - [Renesas RZ/G2L](https://www.renesas.com/en/products/rz-g2l)
 - USB Type-C power supply 5V
 

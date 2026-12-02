@@ -10,6 +10,7 @@ myst:
 At the heart of custom Ubuntu Core image creation is the _model assertion_. An assertion is a signed recipe that describes the components that comprise a complete image. An assertion is provided as JSON in a text file which is signed by a GPG key associated with the publisher's Ubuntu One account.
 
 The model contains:
+
 * identification information, such as the developer-id and model name.
 * which {ref}`essential snaps <ref-snaps-in-ubuntu-core_snaps-in-ubuntu-core>` make up the device system.
 * other required or optional snaps that implement the device application functionality.

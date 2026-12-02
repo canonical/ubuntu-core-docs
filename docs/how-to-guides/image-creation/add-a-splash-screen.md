@@ -79,7 +79,7 @@ A Plymouth theme consists of:
 A new theme must be placed within a `/splash/plymouth/themes/vendor` directory in the root of the Gadget snap:
 
 ```
-$GADGET/splash/plymouth/themes/vendor/
+\${GADGET}/splash/plymouth/themes/vendor/
 ```
 
 Pathnames specified in a custom Plymouth config file need to use the prefix `/run/mnt/gadget/splash/` rather than `/snap/gadget-snap/current/splash/` as the former is mounted in the _initramfs_ before Plymouth is starts, whereas the latter is not.

@@ -18,6 +18,7 @@ Otherwise, the full disk encryption implementation in Ubuntu Core is generic and
 TPM-based FDE seals the FDE secret key to the full EFI state, including the kernel command line, which is subsequently unsealed by the initrd code in the secure-boot protected _kernel.efi_ at boot time.
 
 The following factors affect how a device is encrypted:
+
 - {ref}`Storage layouts <ref-full-disk-encryption_storage-layouts>`: the potential partitions created on the device
 - {ref}`Disabling encryption <ref-full-disk-encryption_disabling-encryption>`: an optional parameter that can disable encryption
 - {ref}`Model grade <ref-full-disk-encryption_model-grade>`: interacts with _storage-safety_ to set the device constraints 
