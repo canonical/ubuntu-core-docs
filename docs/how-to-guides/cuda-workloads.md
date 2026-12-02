@@ -18,7 +18,7 @@ to them.
 ## Ubuntu Core 24
 
 ```{note}
-This guide requires snapd 2.67 or later, which introduced stable support for snap components. Existing devices may need to refresh snapd to enable full components support.
+This guide requires Snapd 2.67 or later, which introduced stable support for snap components. Existing devices may need to refresh Snapd to enable full components support.
 ```
 
 On Ubuntu Core 24, most of the setup for kernel drivers and libraries is already

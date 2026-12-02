@@ -90,7 +90,7 @@ The following will build an _amd64_ image using the [ubuntu-core-24-amd64.model]
 ubuntu-image snap ubuntu-core-24-amd64.model
 ```
 
-The output includes the _img_ file itself, alongside a _seed.manifest_ file. The manifest file simply lists the specific revision numbers of the snapd, pc, pc-kernel and core snaps built within the image, plus any other snaps added to the model.
+The output includes the `.img` file itself, alongside a _seed.manifest_ file. The manifest file simply lists the specific revision numbers of the snapd, pc, pc-kernel and core snaps built within the image, plus any other snaps added to the model.
 
 ## Additional snaps
 

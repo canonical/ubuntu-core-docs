@@ -50,17 +50,17 @@ The recommended sizes for each partition type and role are as follows:
 Where:
 
 * *system_seed* is the initial seed size
-* *system_save* is the minimum 32 MiBs required
-* *system_boot* is (refresh.retain+1)kernel.ef or .img + 10
+* *system_save* is the minimum 32 MiB required
+* *system_boot* is (*refresh.retain* + 1) × (size of `kernel.efi` or `kernel.img`) + 10 MiB
 * &Sigma;  *snap_size_i* is the sum of all snaps installed in the system, including customer snaps, snapd, kernel and gadget. We add one to the refresh.retain, because all snaps will need temporary space while installing a new snap.
 
 With a `refresh.retain` of 3, a bare minimum of 2GiB (~4 seeds) would be needed, but usually more is expected as the snaps have their own data.
 
 ## How to calculate your Ubuntu Core minimum sizes
 
-The following table presents minimum sizes for current and future Ubuntu C releases. For future releases, the metrics are approximations and may change. 
+The following table presents minimum sizes for current and future Ubuntu Core releases. For future releases, the metrics are approximations and may change.
 
-| System | base (MiBs) | \*kernel (MiBs) | \*gadget (MiBs) | snapd (MiBs) | \*kernel.efi (MiBs) |
+| System | base (MiB) | \*kernel (MiB) | \*gadget (MiB) | snapd (MiB) | \*`kernel.efi` (MiB) |
 | ------ | ----------- | --------------- | --------------- | ------------ | ------------------- |
 | UC20   | 64          | 379             | 2               | 41           | 40                  |
 | UC22   | 75          | 335             | 3               | 41           | 49                  |
