@@ -10,10 +10,12 @@ myst:
 Ubuntu Core is an open source project hosted by Canonical. We warmly welcome community contributions, suggestions, fixes and constructive feedback.
 
 We're committed to:
+
 * actively encouraging community contributions
 * providing support and help to both established and potential contributors
 * managing our capacity planning to facilitate community engagement
 * creating a welcoming environment to foster community spirit (see [Code of conduct](https://ubuntu.com/community/ethos/code-of-conduct))
+
 
 ## Where to find the project
 
@@ -55,7 +57,9 @@ Both documentation and engineering teams agree to shoulder responsibilities impl
 ## Get in touch
 
 You can find the Ubuntu Core team on the Snapcraft forum:
+
 - [https://forum.snapcraft.io/c/snapd/5](https://forum.snapcraft.io/c/snapd/5)
 
 For interactive discussions, the team can also be found on Matrix.org:
+
 - https://matrix.to/#/#documentation:ubuntu.com

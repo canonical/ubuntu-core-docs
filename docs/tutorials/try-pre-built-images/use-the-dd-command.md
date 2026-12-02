@@ -78,6 +78,7 @@ From the live desktop that now appears, we need to do three things:
    xzcat ~/Downloads/ubuntu-core-26-amd64.img.xz | \
    sudo dd of=/dev/<target disk device> bs=32M status=progress; sync
    ```
+
 **Your internal storage will be irrevocably overwritten**. Please make sure anything you wish to keep is backed-up before you start. After the write process has completed, you can safely restart and reboot your machine, which will then trigger the Ubuntu Core installation process.
 
 ## Boot Ubuntu Core for the first time
@@ -187,4 +188,3 @@ designed for appliances, firmware and fixed-function VMs.
 As shown above, the first time you connect to a new device you will be asked to accept its authenticity. You can check the _ECDSA_ key fingerprint against the finger print shown on the screen after a first reboot. ECDSA is the second one listed.
 
 Congratulations! You have successfully downloaded, installed, and connected to Ubuntu Core on your PC.  See {ref}`First steps with Ubuntu Core <how-to-guides-using-ubuntu-core>` for an introduction to using your new Ubuntu Core installation.
-

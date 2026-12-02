@@ -18,6 +18,7 @@ Ubuntu Core runs on a large range of hardware, and pre-built images are availabl
 In addition to having a basic understanding of Linux, including running commands from the terminal, you will need the following:
 
 To write an image:
+
 - [Ubuntu 24.04 LTS](https://releases.ubuntu.com/24.04/) or later installed
 - Internet connectivity
 - 10GB of free storage space
@@ -26,6 +27,7 @@ To write an image:
 - An {ref}`Ubuntu SSO account with associated SSH keys <how-to-guides-manage-ubuntu-core-use-ubuntu-one-ssh>`.
 
 The target device:
+
 - A [MediaTek Genio](https://www.mediatek.com/products/iot/genio-iot) device
 - A 12V AC power adapter (Should be in the EVK package)
 

@@ -63,7 +63,7 @@ For instance, the version could be 5.64-7, for BlueZ 5.64 and snap subversion
 digit will be incremented. The
 
 ```bash
-$ snap info bluez
+snap info bluez
 ```
 
 command shows the tracks, version and additional metadata for this snap.
@@ -72,8 +72,8 @@ command shows the tracks, version and additional metadata for this snap.
 
 The *bluez* snap can be installed for a given track with:
 
-```
-$ snap install --channel=<track> bluez
+```bash
+snap install --channel=<track> bluez
 ```
 
 It is recommended that the track matches the system's Ubuntu Core version.

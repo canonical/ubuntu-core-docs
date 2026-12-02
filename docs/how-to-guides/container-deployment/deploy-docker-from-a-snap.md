@@ -185,6 +185,7 @@ sudo snap start rabbitmq-docker-guide
 ```
 
 Verify that everything is working and setup correctly by looking into the following:
+
 - Snap logs: `snap logs -n 100 rabbitmq-docker-guide`
 - Docker containers: `docker ps`
 
