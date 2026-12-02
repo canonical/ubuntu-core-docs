@@ -28,7 +28,6 @@ A {ref}`base <ref-snaps-in-ubuntu-core_types-of-snap>` snap is released with eac
 For example, when building an Ubuntu Core 24 image, the model uses the `core24` base snap. A kernel snap, in general from the `stable` risk-level, should be picked from the following options:
 
 ```{terminal}
-   :input: snap info pc-kernel | grep "^ *24[/|-]" | grep stable
    :user: ubuntu
    :host: machine-amd64
 
