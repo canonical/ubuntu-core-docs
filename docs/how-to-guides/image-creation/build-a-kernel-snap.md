@@ -204,9 +204,9 @@ repackaging to end up with a kernel snap for your hardware platform!
 
 ## Build the snap
 
-The build system must support [snapd](https://snapcraft.io/docs/installing-snapd),
+The build system must support [Snapd](https://snapcraft.io/docs/installing-snapd),
 and have both the [Snapcraft](https://documentation.ubuntu.com/snapcraft/stable/how-to/set-up-snapcraft/)
-build tool and the [LXD](https://canonical.com/lxd) virtualisation platform
+build tool and the [LXD](https://canonical.com/lxd) virtualization platform
 installed, all of which are provided by any Ubuntu release.
 
 ### Important considerations

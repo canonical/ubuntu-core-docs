@@ -30,7 +30,7 @@ The first three (1-3) are also described in the {ref}`recovery mode <explanation
 Until the system is rebooted, the kernel command line will include `snapd_recovery_mode=install` as an argument despite the system being fully installed and operational. The `system.seed.loaded` system option is the true marker that installation is complete.
 
 ```{note}
-Until Ubuntu Core 24, the system was installed from a tmpfs in userspace instead of from the initramfs, and the device was rebooted to finalise installation. Here, the snapd kernel option was set to `run`.
+Until Ubuntu Core 24, the system was installed from a tmpfs in userspace instead of from the initramfs, and the device was rebooted to finalize installation. Here, the Snapd kernel option was set to `run`.
 ```
 
 (ref-how-installation-works_the-install-device-hook)=
