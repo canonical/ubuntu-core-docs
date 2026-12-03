@@ -12,9 +12,8 @@ import yaml
 # A complete list of built-in Sphinx configuration values:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 #
-# Our starter pack uses the custom Canonical Sphinx extension
-# to keep all documentation based on it consistent and on brand:
-# https://github.com/canonical/canonical-sphinx
+# The Sphinx Stack uses the Ulwazi theme:
+# https://github.com/canonical/ulwazi
 
 
 #######################
@@ -92,7 +91,7 @@ ogp_image = "https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg
 
 # TODO: To customise the favicon, uncomment and update as needed.
 
-# html_favicon = '.sphinx/_static/favicon.png'
+# html_favicon = '_static/favicon.png'
 
 
 # Dictionary of values to pass into the Sphinx context for all pages:
@@ -103,10 +102,6 @@ html_context = {
     #
     # TODO: Change to your product website URL,
     #       dropping the 'https://' prefix, e.g. 'ubuntu.com/lxd'.
-    #
-    # TODO: If there's no such website,
-    #       remove the {{ product_page }} link from the page header template
-    #       (usually .sphinx/_templates/header.html; also, see README.rst).
     "product_page": "ubuntu.com/core",
     # Product tag image; the orange part of your logo, shown in the page header
     #
@@ -142,14 +137,23 @@ html_context = {
     #
     # TODO: To customise the directory, uncomment and update as needed.
     "repo_folder": "/docs/",
-    # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
-    # Valid options: none, prev, next, both
-    # "sequential_nav": "both",
-    # TODO: To enable listing contributors on individual pages, set to True
-    "display_contributors": False,
-
-    # Required for feedback button    
-    'github_issues': 'enabled',
+    # Required for feedback button
+    "github_issues": "enabled",
+    # Feedback and edit/view links require a valid `github_url`.
+    # TODO: Set to False to hide feedback and page controls.
+    "feedback": True,
+    "tag_id": "GTM-KNX3CJC",
+    # Brand configuration for the leftmost entry in the banner
+    # TODO: If your project falls under a different product page, update the title, URL,
+    #       and logo if necessary.
+    "logo_title": "Canonical",
+    "logo_link_URL": "https://canonical.com",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+    # License information to be rendered in the footer
+    "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
 }
 # Project slug; see https://meta.discourse.org/t/what-is-category-slug/87897
 #
@@ -161,7 +165,7 @@ slug = 'docs'
 
 # Template and asset locations
 
-html_static_path = ["_static"]
+# html_static_path = ["_static"]
 templates_path = ["_templates"]
 
 
@@ -169,16 +173,8 @@ templates_path = ["_templates"]
 # Redirects #
 #############
 
-# To set up redirects: https://documatt.gitlab.io/sphinx-reredirects/usage.html
-# For example: 'explanation/old-name.html': '../how-to/prettify.html',
-
 # To set up redirects in the Read the Docs project dashboard:
 # https://docs.readthedocs.io/en/stable/guides/redirects.html
-
-# NOTE: If undefined, set to None, or empty,
-#       the sphinx_reredirects extension will be disabled.
-
-redirects = {}
 
 
 ###########################
@@ -237,29 +233,50 @@ linkcheck_workers = 2
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
 
-# NOTE: The canonical_sphinx extension is required for the starter pack.
-#       It automatically enables the following extensions:
-#       - custom-rst-roles
-#       - myst_parser
-#       - notfound.extension
-#       - related-links
-#       - sphinx_copybutton
-#       - sphinx_design
-#       - sphinx_reredirects
-#       - sphinx_tabs.tabs
-#       - sphinxcontrib.jquery
-#       - sphinxext.opengraph
-#       - terminal-output
-#       - youtube-links
-
 extensions = [
-    "canonical_sphinx",
+    "ulwazi",
+    "myst_parser",
+    "sphinx_design",
+    "sphinx_rerediraffe",
+    "sphinxcontrib.jquery",
+    "sphinxext.opengraph",
+    "sphinx_config_options",
+    "sphinx_llm.txt",
+    "sphinx_modern_pdf_style",
+    "sphinx_related_links",
+    "sphinx_roles",
+    "sphinx_terminal",
+    "sphinx_youtube_links",
     "sphinxcontrib.cairosvgconverter",
-    "sphinx_last_updated_by_git",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
-    "sphinxext.rediraffe",
 ]
+
+# The theme for the HTML output
+html_theme = "ulwazi"
+
+# Apply modern PDF styling and configuration
+set_modern_pdf_config = True
+
+############################
+# sphinx-llm configuration #
+############################
+
+# This description is included in llms.txt to provide some initial context for your
+# product docs.
+llms_txt_description = (
+    "This is the documentation for Ubuntu Core, Canonical's immutable, "
+    "transactional operating system for cloud, embedded, and IoT systems."
+)
+
+# This repo's MyST frontmatter (`html_meta` descriptions) and custom-titled
+# `{admonition}` blocks (the documented Canonical pattern for callouts with custom
+# titles) produce docutils nodes that sphinx_llm's markdown builder has no renderer
+# for. This is an acknowledged limitation of the extension (see "Limitations" in
+# https://github.com/NVIDIA/sphinx-llm) — it only affects the generated llms.txt
+# content, not the HTML build. Scoped to the exact node types observed so that any
+# other, truly unexpected unknown node still surfaces as a build warning.
+llms_txt_suppress_unknown_node_warnings = ("meta", "admonition")
 
 # Excludes files or directories from processing
 
@@ -269,36 +286,26 @@ exclude_patterns = [
     ".venv",
 ]
 
-# Adds custom CSS files, located under 'html_static_path'
-
+# Adds custom CSS files, located remotely or in 'html_static_path'.
 html_css_files = [
-    "css/pdf.css",
-    "css/cookie-banner.css",
+    "https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css",
 ]
 
 # Add redirects, so they can be updated here to land with docs being moved
 rediraffe_branch = "main"
 rediraffe_redirects = "redirects.txt"
 
-# Adds custom JavaScript files, located under 'html_static_path'
+# Strips '/index.html' from destination URLs when building with 'dirhtml'
+rediraffe_dir_only = True
 
-# html_js_files = []
+# Adds custom JavaScript files, located remotely or in 'html_static_path'.
 html_js_files = [
-    "js/bundle.js",
-    "js/issue-links.js",
+    "https://assets.ubuntu.com/v1/287a5e8f-bundle.js",
 ]
 
 # Specifies a reST snippet to be appended to each .rst file
-
 rst_epilog = """
-.. include:: /reuse/links.txt
 """
-
-# Feedback button at the top; enabled by default
-#
-# Disabled because we have a custom button linking to GitHub's template chooser.
-
-disable_feedback_button = True
 
 
 # Your manpage URL
