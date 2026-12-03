@@ -184,7 +184,7 @@ pq2emmvcElyUfJhfCXw391X5UC8rMGeHm4vUKfFDRGCeplyFFmVaiyIZ4d39NQr38wI5r9yLJB1W
 ```
 
 ```{note}
-Snapd requires the storage schema in the assertion body to be indented with 2 spaces and have its entries sorted by key. The example above is not sorted, to keep it readable. See the [Storage schema section](https://snapcraft.io/docs/how-to-guides/manage-snaps/configure-snaps-with-confdb/#storage-schema) of the snap documentation for how to produce the required format.
+Snapd requires the storage schema in the assertion body to be indented with 2 spaces and have its entries sorted by key. The example above is not sorted, to keep it readable. See the [Storage schema section](https://snapcraft.io/docs/how-to-guides/manage-snaps/configure-snaps-with-confdb/#storage-schema) of the snap documentation for instructions on how to produce the required format.
 ```
 
 As can be seen in the example, the schema is expressed as a set of nested JSON objects with types and constraints. All keys are optional such that a partial or empty configuration is considered valid and values can be any JSON value, except `null`.
