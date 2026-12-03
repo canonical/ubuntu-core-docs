@@ -101,4 +101,4 @@ sign-key-sha3-384: t9yuKGLyiezBq_PXMJZsGdkTukmL7MgrgqXAlxxiZF4TYryOjZcy48nnjDmEH
 AcLBUgQAAQoABgUCWCIWcgAAReg...
 ```
 
-See the {ref}`request-message <reference-assertions-request-message-example>` and {ref}`response-message <reference-assertions-response-message-example>` examples for how operators use these delegations to manage a device remotely.
+See the {ref}`request-message <reference-assertions-request-message-example>` and {ref}`response-message <reference-assertions-response-message-example>` examples of how operators use these delegations to manage a device remotely.

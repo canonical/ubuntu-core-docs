@@ -83,7 +83,7 @@ The body of a successful response to a {ref}`set action <reference-assertions-re
 
 When the `status` header is `error`, `unauthorized`, or `rejected`, the `body` is a JSON object with a `message` and, optionally, an error `kind`. This is the same for any request, whether it's a `get` or a `set`:
 
-```text
+```json
 {
   "kind": "<string>",
   "message": "<string>"

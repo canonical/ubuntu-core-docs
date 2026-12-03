@@ -68,7 +68,7 @@ If request messages should only be applied in a certain order, the operator can 
 
 The `message-id` numbers increase strictly monotonically, starting at 1. A message with number *N* can only be applied if message *N-1* has already been applied successfully.
 
-If a message in a sequence is missing, Snapd queues the later messages and waits for the missing message until the sequence is evicted and all pending messages in that sequence are discarded.
+If a message in a sequence is missing, Snapd queues the later messages and waits for the missing message until the sequence is evicted and all pending messages in that sequence are discarded. This happens when more than 8 messages are waiting on the missing message, or when a new sequence arrives while Snapd is tracking 256 sequences and this is the least recently used one.
 
 Different sequences are processed independently. A sequence that's blocked while waiting for missing messages doesn't affect the processing of messages in other sequences.
 
@@ -88,7 +88,7 @@ If a message in a sequence doesn't get a `success` response, whether it's reject
 
 Messages with the `confdb` kind let operators read and change the configuration of a device's confdb. Their body is a JSON object.
 
-Snapd authorizes a confdb message against the device's {ref}`confdb-control assertion <reference-assertions-confdb-control>`. The assertion must delegate control of the view in the message to the operator, and the message must be signed with a method that the delegation allows. Messages signed on an operator's behalf by the Store (the `store` {ref}`authentication method <reference-assertions-confdb-control-authentications>`) aren't supported yet, and Snapd responds to them with status `unauthorized`.
+Snapd authorizes a confdb message against the device's {ref}`confdb-control assertion <reference-assertions-confdb-control>`. The assertion must delegate control of the view in the message to the operator, and the message must be signed with a method that the delegation allows. Messages signed by the Store on an operator's behalf (the `store` {ref}`authentication method <reference-assertions-confdb-control-authentications>`) aren't supported yet, and Snapd responds to them with status `unauthorized`.
 
 (reference-assertions-request-message-get)=
 ### Read configuration (`get`)
