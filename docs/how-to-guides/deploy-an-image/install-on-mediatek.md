@@ -18,6 +18,7 @@ Ubuntu Core runs on a large range of hardware, and pre-built images are availabl
 In addition to having a basic understanding of Linux, including running commands from the terminal, you will need the following:
 
 To write an image:
+
 - [Ubuntu 24.04 LTS](https://releases.ubuntu.com/24.04/) or later installed
 - Internet connectivity
 - 10GB of free storage space
@@ -26,6 +27,7 @@ To write an image:
 - An {ref}`Ubuntu SSO account with associated SSH keys <how-to-guides-manage-ubuntu-core-use-ubuntu-one-ssh>`.
 
 The target device:
+
 - A [MediaTek Genio](https://www.mediatek.com/products/iot/genio-iot) device
 - A 12V AC power adapter (Should be in the EVK package)
 
@@ -56,21 +58,21 @@ You may need to log out and log in as the current user to gain the new group per
 Download the MediaTek Genio Ubuntu Core image from the following location:</br>
 
 
- ````{tabs}
- ```{tab} Ubuntu Core 24
+ `````{tab-set}
+  ````{tab-item} Ubuntu Core 24
  [genio-core-noble-emmc-20260526-44.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-core-24/genio-core-noble-emmc-20260526-44.tar.xz)
- ```
+  ````
 
- ```{tab} Ubuntu Core 22
+  ````{tab-item} Ubuntu Core 22
  [genio-core-22-20250423-201.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-core-22/genio-core-22-20250423-201.tar.xz)
- ```
- ````
+  ````
+  `````
 
 
 ## Boot firmware
 
-`````{tabs}
-````{tab} Ubuntu Core 24
+`````{tab-set}
+````{tab-item} Ubuntu Core 24
 Boot firmware is a series of files used to boot the operating system. Choose your firmware according to your device model:
 
    |Device Model|Link|
@@ -111,7 +113,7 @@ total 644376
 ```
 ````
 
-````{tab} Ubuntu Core 22
+````{tab-item} Ubuntu Core 22
 Boot firmware is a series of files used to boot the operating system. Choose your firmware according to your device model:
 
    |Device Model|Link|
@@ -181,28 +183,28 @@ Wait until you see the following output from genio-tools:
 
 Now connect the USB Type-C cable between your host and the USB Type-C port labelled  _Image Download_ port on your device. Refer to the following images to locate the port:
 
- ````{tabs}
+  `````{tab-set}
 
- ```{tab} Genio 720/520 EVK
+  ````{tab-item} Genio 720/520 EVK
 
  ![Genio_720_520_EVK ports](./g720-g520-ports.png)
- ```
+  ````
 
- ```{tab} Genio 1200 EVK
+  ````{tab-item} Genio 1200 EVK
 
  ![Genio_1200_EVK ports](./g1200-ports.jpg)
- ```
+  ````
 
- ```{tab} Genio 700/510 EVK
+  ````{tab-item} Genio 700/510 EVK
 
  ![Genio_700_510_EVK ports](./g700-g510-ports.png)
- ```
+  ````
 
- ```{tab} Genio 350 EVK
+  ````{tab-item} Genio 350 EVK
 
  ![Genio_350_EVK ports](https://assets.ubuntu.com/v1/d227da4c-hw_evk_g350-evk_ports.png)
- ```
- ````
+  ````
+   `````
 
 Next, hold the **Download** button on the device and press **Reset**.
 
