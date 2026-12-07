@@ -1,0 +1,60 @@
+<div class="content-icon-container{% if not feedback %} navigation-only{% endif %}">
+  {%- include "components/toggle-sidebar-primary.html" %}
+{% if feedback %}
+  {%- if github_url and pagename -%}
+    {%- if page_source_suffix is defined -%}
+      {%- set source_file_extension = page_source_suffix -%}
+    {%- else -%}
+      {%- set source_file_extension = default_source_extension -%}
+    {%- endif -%}
+    {%- set edit_url = github_url + "/edit/" + repo_branch + repo_folder + pagename + source_file_extension -%}
+    {%- set view_url = github_url + "/blob/" + repo_branch + repo_folder + pagename + source_file_extension -%}
+  {%- else -%}
+    {%- set edit_url = default_edit_url -%}
+    {%- set view_url = default_view_url -%}
+    <!-- Warning: lacking parameters in conf.py: guthub_url or pagename -->
+  {%- endif -%}
+  {#- Append " documentation" unless the project name already ends with it
+      (ulwazi#203), ignoring case: "X documentation documentation" duplicates
+      the word. -#}
+  {%- set docs_suffix = "" if project.lower().endswith("documentation") else " documentation" -%}
+  <a href="{{ github_url }}/issues/new/choose"
+       target="_blank" class="p-button p-button--positive p-button--orange">Give feedback</a>
+
+  <div class="edit-this-page muted-link">
+    <a class="p-icon--edit"
+       href="{{ edit_url }}"
+       title="Contribute to this page">
+      <span class="visually-hidden">Contribute to this page</span>
+    </a>
+  </div>
+  <div class="view-source muted-link">
+    <a class="p-icon--show"
+       href="{{ view_url }}"
+       title="View page source code">
+      <span class="visually-hidden">View page source code</span>
+    </a>
+  </div>
+<div class="view-source muted-link">
+      <button class="theme-toggle p-icon--highlight-off"
+        type="button"
+        title="Toggle Light / Dark color theme"
+        aria-pressed="false"></button>
+    <span class="visually-hidden">Toggle Light / Dark color theme</span>
+  </div>
+  <!-- <div class="theme-toggle-container theme-toggle-content">
+    <button class="theme-toggle">
+      <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+      <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+      <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+      <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+      <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+    </button>
+  </div> -->
+
+  <!-- <label class="toc-overlay-icon toc-content-icon" for="__toc">
+    <div class="visually-hidden">Toggle table of contents sidebar</div>
+    <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+  </label> -->
+{% endif %}
+</div>
