@@ -86,7 +86,7 @@ Latest: Ubuntu Core 26 <uc26>
 ```{toctree}
 :hidden:
 :titlesonly:
-:maxdepth: 2
+:maxdepth: 3
 :glob:
 
 Tutorials <tutorials/index>
