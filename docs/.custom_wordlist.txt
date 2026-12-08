@@ -212,7 +212,6 @@ KiB
 kirkstone
 klauncher
 kmod
-ko
 koji
 Konsole
 koschei
@@ -328,7 +327,6 @@ passthrough
 passthroughs
 passwd
 Pathnames
-pc
 PCIe
 pcscd
 performant
@@ -492,7 +490,6 @@ uinput
 uio
 UKI
 umount
-un
 unasserted
 uncommenting
 uncompress

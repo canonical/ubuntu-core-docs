@@ -24,7 +24,7 @@ Alternatively, if you know the valid connection types, you could jump straight t
 nmcli connection edit type <type>
 ```
 
-where <type> must be a valid connection type such as 'Wi-Fi'.
+where <type> must be a valid connection type such as `wifi`.
 
 An attempt to edit the Wi-Fi connection type would look like:
 ```bash
