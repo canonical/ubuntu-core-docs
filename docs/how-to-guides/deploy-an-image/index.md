@@ -17,31 +17,19 @@ Alternatively, Canonical produces official pre-built images for quick exploratio
 
 The following guides provide device-specific installation instructions. Each guide covers both pre-built images (for evaluation) and custom images (after building).
 
-- {ref}`Install on a Renesas RZ/G2L <ref-install-on-renesas_install-a-pre-built-ubuntu-core-image-on-a-renesas-rz-g2l>`
+- {ref}`Install on a Renesas RZ/G2L <ref-install-on-renesas_install-a-pre-built-ubuntu-core-image-on-a-renesas-rz-g2l>`: Deploy Ubuntu Core on a [Renesas RZ/G2L](https://www.renesas.com/en/products/rz-g2l)
+- {ref}`Install on a MediaTek Genio <ref-install-on-mediatek_install-a-pre-built-ubuntu-core-image-on-a-mediatek-genio-device>`: Deploy Ubuntu Core on a [MediaTek Genio](https://www.mediatek.com/products/iot/genio-iot)
 
-  Deploy Ubuntu Core on a [Renesas RZ/G2L](https://www.renesas.com/en/products/rz-g2l)
-- {ref}`Install on a MediaTek Genio <ref-install-on-mediatek_install-a-pre-built-ubuntu-core-image-on-a-mediatek-genio-device>`
+- {ref}`Install on an AMD Kria <ref-install-on-amd_install-a-pre-built-ubuntu-core-image-on-an-amd-kria>`: Deploy Ubuntu Core on an [AMD Kria](https://www.amd.com/en/products/system-on-modules/kria.html)
 
-  Deploy Ubuntu Core on a [MediaTek Genio](https://www.mediatek.com/products/iot/genio-iot)
-
-- {ref}`Install on an AMD Kria <ref-install-on-amd_install-a-pre-built-ubuntu-core-image-on-an-amd-kria>`
-  
-  Deploy Ubuntu Core on an [AMD Kria](https://www.amd.com/en/products/system-on-modules/kria.html)
-
-- {ref}`Install on NVIDIA Jetson <ref-install-on-jetson_install-a-pre-built-ubuntu-core-image-on-a-nvidia-jetson-device>`
-
-  Deploy Ubuntu Core on an [NVIDIA Jetson Orin](https://developer.nvidia.com/embedded/jetson-modules)
+- {ref}`Install on NVIDIA Jetson <ref-install-on-jetson_install-a-pre-built-ubuntu-core-image-on-a-nvidia-jetson-device>`: Deploy Ubuntu Core on an [NVIDIA Jetson Orin](https://developer.nvidia.com/embedded/jetson-modules)
 
 ## Generic image writing
 
 For generic devices not listed above (such as Raspberry Pi or Intel NUC), use these image writing methods to deploy your Ubuntu Core image to storage media.
 
-- {ref}`Use Raspberry Pi imager <ref-use-raspberry-pi-imager_use-raspberry-pi-imager>`
-
-  Write an Ubuntu Core image to a Raspberry Pi
-- {ref}`Use the dd command <tutorials-get-started-try-pre-built-images-install-on-a-device-use-the-dd-command>`
-  
-  Write an Ubuntu Core image to internal storage
+- {ref}`Use Raspberry Pi imager <ref-use-raspberry-pi-imager_use-raspberry-pi-imager>`: Write an Ubuntu Core image to a Raspberry Pi
+- {ref}`Use the dd command <tutorials-get-started-try-pre-built-images-install-on-a-device-use-the-dd-command>`: Write an Ubuntu Core image to internal storage
 
 
 ```{toctree}
