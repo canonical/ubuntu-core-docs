@@ -13,7 +13,9 @@ This assertion defines the relationship between a [snap revision](https://snapcr
 
 The primary keys are `snap-id`, `snap-revision`, `resource-name`, `resource-revision`, and `provenance`. Note that `provenance` is only relevant if the snap itself defines a provenance.
 
-## Assertion fields
+## snap-resource-pair assertion fields
+
+The format of the snap-resource-pair assertion is as follows:
 
 ```yaml
 type: snap-resource-pair

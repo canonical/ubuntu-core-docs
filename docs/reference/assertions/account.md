@@ -11,7 +11,7 @@ The _account_  {ref}`assertion <ref-index_assertions>` ties the name for an acco
 
 Whenever a snap is installed, the account assertion linked to the owner of each snap is added to the system. To list account assertions present on a system, use the `snap known account` command.
 
-## Account assertion fields
+## account assertion fields
 
 The following fields can be used in an account assertion:
 

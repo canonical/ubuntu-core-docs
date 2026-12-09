@@ -12,6 +12,8 @@ The snap-build assertion defines the basic properties of a snap at the time it w
 
 Currently, the only usage of this assertion is to provide traceability between publisher and snap. It is not checked by snapd or other parts of the system.
 
+## snap-build assertion fields
+
 The format is as follows:
 
 ```yaml
@@ -29,6 +31,8 @@ sign-key-sha3-384: <key id> # Encoded key id of signing key
 ```
 
 The index is the digest of the snap blob, `snap-sha3-384`. `grade` tells us whether the snap can be published to the candidate or stable channel (if stable) or not (if devel).
+
+## Example assertion
 
 An example for this assertion:
 

@@ -18,7 +18,7 @@ The `system-user` {ref}`assertion <ref-index_assertions>` can be used to create 
 
 See {ref}`Add a system user <how-to-guides-manage-ubuntu-core-add-a-system-user>` for further details on creating a system user.
 
-## System-user assertion fields
+## system-user assertion fields
 
 The following fields can be used in a system-user assertion:
 
@@ -61,7 +61,7 @@ The index is the tuple \<`brand-id`, `email`\>, with `series` being as specified
 
 See {ref}`Assertion format <ref-index_assertion-format>` for more details on fields common to most assertions.
 
-## Example system-user assertion
+## Example assertion
 
 The following is the JSON input for an example system-user assertion:
 

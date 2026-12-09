@@ -11,7 +11,7 @@ The _snap-revision_ {ref}`assertion <ref-index_assertions>` is a statement by th
 
 Alongside {ref}`account <reference-assertions-account>`, {ref}`snap-declaration <reference-assertions-snap-declaration>` and {ref}`account-key-assertion <reference-assertions-account-key>` assertions,  snap-revision_ is bundled within the composite `.assert` file that accompanies a snap downloaded with the `snap download <snap-name>` command.
 
-## Snap-revision assertion fields
+## snap-revision assertion fields
 
 The assertion format is as follows:
 

@@ -27,7 +27,7 @@ For more details on using a model assertion to create an image, see {ref}`Custom
 Model assertions for supported devices and systems can be found at [https://github.com/canonical/models/tree/master](https://github.com/canonical/models/tree/master).
 
 (ref-model_model-assertion-fields)=
-## Model assertion fields
+## model assertion fields
 
 The following fields can be used in a model assertion:
 

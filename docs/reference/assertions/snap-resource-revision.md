@@ -13,10 +13,11 @@ This assertion performs a similar function to the {ref}`snap-revision <reference
 
 The primary keys are `snap-id`, `resource-name`, `resource-sha3-384`, and `provenance`. Note that `provenance` is only relevant if the snap itself defines a provenance.
 
+## snap-resource-revision assertion fields
 
-## Assertion fields
+The format of the snap-resource-revision assertion is as follows:
 
- ```yaml
+```yaml
 type: snap-resource-revision
 authority-id: canonical|<delegated-authority-id>
 snap-id: <snap-id>
@@ -26,5 +27,5 @@ provenance: <provenance> # optional, like for snap revisions
 resource-revision: <resource-revision>
 resource-size: <resource-size>
 developer-id: <publisher/uploader-id>
- ```
+```
 
