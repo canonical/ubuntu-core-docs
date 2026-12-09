@@ -10,7 +10,7 @@ myst:
 
 The snap-build assertion defines the basic properties of a snap at the time it was built by the developer. These are assertions are created and uploaded to the store with the command `snapcraft sign-build <snap>`.
 
-Currently, the only usage of this assertion is to provide traceability between publisher and snap. It is not checked by snapd or other parts of the system.
+Currently, the only usage of this assertion is to provide traceability between publisher and snap. It is not checked by Snapd or other parts of the system.
 
 The format is as follows:
 

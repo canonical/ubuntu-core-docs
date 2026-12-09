@@ -55,14 +55,14 @@ ipv6.route-metric:
 These options can be modified in a following way:
 
 ```bash
-$ nmcli connection modify <name> +ipv4.routes <destination> ipv4.gateway <gateway>
-$ nmcli connection modify <name> ipv4.route-metric <metric>
+nmcli connection modify <name> +ipv4.routes <destination> ipv4.gateway <gateway>
+nmcli connection modify <name> ipv4.route-metric <metric>
 ```
 
 Where `<name>` is the connection name. You can obtain it by listing available connections on the system:
 
 ```bash
-$ nmcli c show
+nmcli c show
 ```
 
 * `<destination>` is the destination network provided as a static IP address, subnet or "default".

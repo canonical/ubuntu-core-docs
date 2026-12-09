@@ -20,6 +20,7 @@ Renesas RZ/G2L installation is accomplished in two stages; with the first stage 
 In addition to having a basic understanding of Linux, including running commands from the terminal, you will need the following:
 
 For the used to write the images:
+
 - [Ubuntu 24.04 LTS](https://releases.ubuntu.com/24.04/) or later installed
 - Internet connectivity
 - 10GB of free storage space
@@ -29,6 +30,7 @@ For the used to write the images:
 - An {ref}`Ubuntu SSO account with associated SSH keys <how-to-guides-manage-ubuntu-core-use-ubuntu-one-ssh>`.
 
 The target device:
+
 - [Renesas RZ/G2L](https://www.renesas.com/en/products/rz-g2l)
 - USB Type-C power supply 5V
 
@@ -61,7 +63,7 @@ If you connect with the UART, you will see a welcoming prompt from the board:
 please send !
 ```
 
-On the host machine, download the following Renesas boot assets (zip) archive from [the official website](https://ubuntu.com/download/renesas-iot). Please note each board has a separate bootassets tarball. The G2L/G2LC/G2UL boards also have an alternative SKU that support Secure Boot, if you are interested in this feature please make sure to select the bootassets tarball with the `-secure` suffix.
+On the host machine, download the following Renesas boot assets (zip) archive from [the official website](https://ubuntu.com/download/renesas-iot). Please note each board has a separate boot-assets tarball. The G2L/G2LC/G2UL boards also have an alternative SKU that support Secure Boot, if you are interested in this feature please make sure to select the boot-assets tarball with the `-secure` suffix.
 
 Unzip the archive and locate the file called `Flash_Writer_SCIF_RZG2L_SMARC_DDR4_2GB.mot`, the Renesas Flash Writer tool. Transfer this file to your device with the following command, replacing `/dev/ttyUSB0` with the host PC serial port connected to your device:
 
