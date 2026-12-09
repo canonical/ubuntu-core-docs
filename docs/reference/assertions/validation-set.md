@@ -13,6 +13,8 @@ One or more validation sets can be used to ensure only specific snaps are instal
 
 For more information on its usage with snaps, see the [Snapcraft documentation](https://snapcraft.io/docs/validation-sets).
 
+## validation-set assertion fields
+
 The validation-set assertion format is as follows:
 
 ```yaml
@@ -57,6 +59,8 @@ The above template validation set assertion needs to be populated with the detai
    - **`presence`** (*required*): Can be `required`, `optional`, or `invalid`.
    - **`revision`** (*optional*): Specifies the revision of the component to be installed. A component with `presence: invalid` cannot specify a `revision`. Non-`invalid` components must specify a `revision` if their snap does and cannot do so if their snap doesn't.
    
+## Example assertion
+
 An example of this type:
 
 ```yaml

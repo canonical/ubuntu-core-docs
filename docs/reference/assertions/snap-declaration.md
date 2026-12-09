@@ -13,7 +13,7 @@ This assertion is downloaded with the snap when installing a snap from a store a
 
 The `snap-declaration` assertions for all installed snaps can be seen by running `snap known snap-declaration`.
 
-## Snap-declaration assertion fields
+## snap-declaration assertion fields
 
 The format is as follows:
 
@@ -144,7 +144,7 @@ The`allow-auto-connection` key is the final key to consider when snapd is consid
 
 If this key evaluates to true, then this plug/slot combination is considered a valid candidate for automatic connection. This is the most common key used when granting {ref}`snap-declaration assertions <reference-assertions-snap-declaration>` since many interfaces are not super-privileged, so they do not need `allow-installation` set in the assertion and they also do not have any `allow-connection` rules in the base-declaration, so the only thing that needs to be setup is `allow-auto-connection`.
 
-## Example snap-declaration assertion
+## Example assertion
 
 The following is an example `snap-declaration` assertion from the [modem-manager](https://snapcraft.io/modem-manager) snap:
 

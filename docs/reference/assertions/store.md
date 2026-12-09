@@ -9,6 +9,10 @@ myst:
 
 The store assertion defines the configuration needed to connect a device to a store.  The `friendly-stores` list enables the creation of trust relationships to other stores.
 
+## store assertion fields
+
+The format of the store assertion is as follows:
+
 ```yaml
 type: store
 authority-id:      <authority account id>
@@ -22,6 +26,8 @@ sign-key-sha3-384: <key id>                      # Encoded key id of signing key
 
 <signature>                                      # Encoded signature
 ```
+
+## Example assertion
 
 The following is a complete example store assertion:
 

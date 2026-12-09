@@ -11,7 +11,7 @@ The confdb-control assertion grants operators control over specific subsets of a
 
 The assertion follows the principle of least privilege: operators receive precisely the access defined by the views they are granted, where the read or write access level comes from the view's own definition in the {ref}`confdb-schema assertion <reference-assertions-confdb-schema>`.
 
-## Fields
+## confdb-control assertion fields
 
 The format of the confdb-control assertion is as follows:
 

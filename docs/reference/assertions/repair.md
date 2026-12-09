@@ -26,7 +26,7 @@ The snap-repair process will retrieve and run repair assertions in sequence, exe
 
 See [Repair capability](https://forum.snapcraft.io/t/repair-capability-emergency-fixes/311) on the Snapcraft forum for discussions related to the development of this feature.
 
-## Repair assertion fields
+## repair assertion fields
 
 The following fields can be found in a repair assertion:
 

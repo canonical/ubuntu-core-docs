@@ -18,7 +18,7 @@ Unlike the serial assertion, the hardware-identity assertion can be shared with 
 
 The exact cryptographic implementation for Secure Registration may vary depending on the device's hardware and software capabilities. Details are described in the [gadget snap](/reference/gadget-snap-format) documentation.
 
-## Fields
+## hardware-identity assertion fields
 
 The following fields can be used in a hardware-identity assertion:
 
