@@ -68,12 +68,7 @@ If request messages should only be applied in a certain order, the operator can 
 
 The `message-id` numbers increase strictly monotonically, starting at 1. A message with number *N* can only be applied if message *N-1* has already been applied successfully.
 
-If a message in a sequence is missing, Snapd queues the later messages and waits for the missing message, unless one of the following conditions is met:
-
- - more than eight messages are queued in the sequence; or
- - Snapd is already tracking 256 sequences.
- 
- In either of those cases, Snapd will instead evict the sequence discarding all its messages.
+If a message in a sequence is missing, Snapd queues the later messages and waits for the missing message. If more than eight messages are queued in a sequence, Snapd evicts that sequence and discards its messages. Snapd tracks up to 256 sequences at the same time. If it needs to track an additional sequence, Snapd evicts the sequence that has gone the longest without a new message and discards its messages.
 
 Different sequences are processed independently. A sequence that's blocked while waiting for missing messages doesn't affect the processing of messages in other sequences.
 
