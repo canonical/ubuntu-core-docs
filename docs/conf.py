@@ -269,6 +269,10 @@ llms_txt_description = (
     "transactional operating system for cloud, embedded, and IoT systems."
 )
 
+# Generate llms-full.txt
+llms_txt_full_build = True
+
+
 # This repo's MyST frontmatter (`html_meta` descriptions) and custom-titled
 # `{admonition}` blocks (the documented Canonical pattern for callouts with custom
 # titles) produce docutils nodes that sphinx_llm's markdown builder has no renderer
