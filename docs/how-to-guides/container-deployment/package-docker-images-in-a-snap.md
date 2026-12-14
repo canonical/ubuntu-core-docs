@@ -12,6 +12,7 @@ Docker containers can be deployed on Ubuntu Core from {ref}`the command-line <ho
 This guide explains how Docker images can be bundled inside snaps to be deployed together with other resources within the package.
 
 Downloading Docker images from an online registry during the installation is a common approach. There are however situations where this isn't desired:
+
 - Air-gapped environment with no internet connection
 - Insecure Docker registry or untrusted image publisher 
 - Local Docker image including proprietary software
@@ -98,7 +99,9 @@ docker save --output snap/local/image/rabbitmq.tar rabbitmq:3.13-management
 The `image` directory gets added to the snap because of the existing `local` part defined in `snapcraft.yaml`.
 
 In `snap/local/bin/run.sh`:
+
 - Add the following `docker load` command right before creating the container:
+
 ```bash
 if [ ... ]; then
     ...

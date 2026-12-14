@@ -12,6 +12,7 @@ Ubuntu Core has been designed to operate without users, or with the [Ubuntu SSO]
 Some systems suppress _console-conf_ and its user creation, and on those systems, the `system-user` {ref}`assertion <ref-index_assertions>` permits the creation of local system users on specific devices by their associated {ref}`Brand store <ref-dedicated-snap-store_dedicated-snap-store>`.
 
 The `system-user` {ref}`assertion <ref-index_assertions>` can be used to create a system user in one of three ways:
+
 - injecting it into the ubuntu-seed partition using the {ref}`ubuntu-image utility <ref-use-ubuntu-image_extra-assertions>`;
 - embedding it within a file called `auto-import.assert` that’s added to the system via the root directory of a removable USB storage device; or
 - requesting the creation of the user from an assertion already in the device's assertion database, either using `sudo snap create-user --known` or making a `POST` request to Snapd REST API's `/v2/users` endpoint with `{"action":"create","known":true}`.

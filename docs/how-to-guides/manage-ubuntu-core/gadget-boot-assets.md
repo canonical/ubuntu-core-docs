@@ -26,13 +26,14 @@ volumes:
         update:
           edition: 2
 ```
+
 The `edition` property identifies the version of assets for a particular `structure`.
 
-Updates are performed when the `edition` value is higher than the value in the currently installed gadget snap. If this is the case, *snapd* next attempts to analyze the currently written assets so that only those that differ are updated.
+Updates are performed when the `edition` value is higher than the value in the currently installed gadget snap. If this is the case, *Snapd* next attempts to analyze the currently written assets so that only those that differ are updated.
 
 ### Backup and rollback
 
-When an update is performed, snapd first creates a backup of all modified boot assets for both filesystem and non-filesystem structures. Backups are kept on the `writable` partition inside the snapd *state* directory and are cleaned-up after an update has been applied.
+When an update is performed, Snapd first creates a backup of all modified boot assets for both filesystem and non-filesystem structures. Backups are kept on the `writable` partition inside the Snapd *state* directory and are cleaned-up after an update has been applied.
 
 A rollback is only performed when the process of writing updated boot assets fails. Once the assets have been written, the changes will not be undone, even if a later step of snap installation fails.
 
@@ -52,13 +53,13 @@ The volume layout describes the exact position of each structure (partition) and
 - `name` structures are identified using `/dev/disk/by-partlabel` symlinks
 - `filesystem-label` structures are identified using `/dev/disk/by-label` symlinks
 
-Both `name` and `filesystem-label` must be unique amongst all named structures and labelled filesystems. 
+Both `name` and `filesystem-label` must be unique among all named structures and labeled filesystems.
 
-Volume structures obviously need to be named, and the filesystem needs to be labelled, to allow snapd to easily identify corresponding partitions and mount locations.
+Volume structures obviously need to be named, and the filesystem needs to be labeled, to allow Snapd to easily identify corresponding partitions and mount locations.
 
 ## Filesystem structures
 
-Structures containing filesystems can be updated if the filesystem is mounted at runtime and is accessible to snapd. The update process then writes the files and directories listed in the `content` section of the structure.
+Structures containing filesystems can be updated if the filesystem is mounted at runtime and is accessible to Snapd. The update process then writes the files and directories listed in the `content` section of the structure.
 
 Specific entries can be retained during the update by listing each individual item in the `preserve` list of the `update` structure, as shown below:
 
@@ -93,7 +94,7 @@ Should any of the entries listed in the `preserve` section exist beforehand, the
 
 Support for unnamed _non-filesystem_ structures, or structures without a partition table entry, `type: bare` or `filesystem: none`, for example, are enabled via a fallback mechanism:
 
-snapd identifies the partition carrying the `writable` filesystem and proceeds to apply the updates to the parent device. For example, assuming `/writable` is mounted from `/dev/mmcblk0p2`, the fallback mechanism would identify `/dev/mmcblk0` as the parent device.
+Snapd identifies the partition carrying the `writable` filesystem and proceeds to apply the updates to the parent device. For example, assuming `/writable` is mounted from `/dev/mmcblk0p2`, the fallback mechanism would identify `/dev/mmcblk0` as the parent device.
 
 The contents of these structures can also be updated in the boot assets update process. Each image listed in the `content` section is written to the structure, as shown below:
 

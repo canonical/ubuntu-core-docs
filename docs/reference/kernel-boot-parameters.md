@@ -15,7 +15,7 @@ Alongside parameters supported by the kernel, such as `splash` to display the {r
 
 ## snapd.debug
 
-If `snapd.debug` is set to `1`, debug traces for snapd and other commands included in the snapd snap will be produced. They will be accessible from the journal:
+If `snapd.debug` is set to `1`, debug traces for Snapd and other commands included in the snapd snap will be produced. They will be accessible from the journal:
 
 ```
 $ sudo journalctl --no-pager -l -u snapd

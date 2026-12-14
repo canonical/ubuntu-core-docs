@@ -5,7 +5,7 @@ This repository contains the source files to build the Ubuntu Core documentation
 
 https://ubuntu.com/core/docs
 
-The documentation is written in Markdown and built with Sphinx, all taken from the `Documentation starter pack`_.
+The documentation is written in Markdown and built with Sphinx, all taken from the `Sphinx Stack`_.
 
 Build the documentation
 -----------------------
@@ -19,8 +19,8 @@ To install the prerequisites:
 
    make install
 
-This will create a virtual environment (``.sphinx/venv``) and install
-dependency software (``.sphinx/requirements.txt``) within it.
+This will create a virtual environment (``.venv``) and install
+dependency software (``requirements.txt``) within it.
 
 View the documentation
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -43,5 +43,5 @@ The ``run`` target is therefore very convenient when preparing to submit a
 change to the documentation.
 
 .. LINKS
-.. _`Documentation starter pack`: https://github.com/canonical/sphinx-docs-starter-pack/tree/main
+.. _`Sphinx Stack`: https://github.com/canonical/sphinx-stack/tree/main
 

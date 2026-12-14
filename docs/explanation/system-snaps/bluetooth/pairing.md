@@ -77,7 +77,7 @@ At this stage the devices are paired and can be connected.
 
 Having the  *bluez*  snap installed start the  *bluetoothctl*  tool which is a command-line interface to BlueZ.
 ```text
-$ sudo bluetoothctl
+sudo bluetoothctl
 ```
 You should see the output similar to the following:
 ```text
@@ -158,4 +158,3 @@ Type  *yes*  or  *no*  depending on if you want the link to be established. Type
 [CHG] Device 00:25:56:D1:36:6B Paired: yes Pairing successful [CHG] Device 00:25:56:D1:36:6B Connected: no
 ```
 At this stage the devices are in a paired state and can be connected.
-

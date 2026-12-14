@@ -33,11 +33,11 @@ include it to create a production image.
 We can sign the final assertion with 
 
 ```text
-$ snap sign model.json > model.assert
+snap sign model.json > model.assert
 ```
 
 After this, we can create an image that would include console-conf with
 
 ```text
-$ ubuntu-image snap --snap=console-conf model.assert
+ubuntu-image snap --snap=console-conf model.assert
 ```

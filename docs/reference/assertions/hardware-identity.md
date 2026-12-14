@@ -10,7 +10,7 @@ myst:
 
 The _hardware-identity_ [assertion](/reference/assertions/index) binds a device to its unique hardware identity public key.
 
-Ubuntu Core and SnapD support Secure Device Registration to ensure that only authorised devices can obtain a serial assertion. During manufacturing, each device is provisioned with a unique key pair that remains unchanged throughout its lifecycle, serving as its root identity.
+Ubuntu Core and Snapd support Secure Device Registration to ensure that only authorized devices can obtain a serial assertion. During manufacturing, each device is provisioned with a unique key pair that remains unchanged throughout its lifecycle, serving as its root identity.
 
 The hardware-identity assertion contains the public portion of this key and is issued with the device. When presented to the Model Service, it allows the service to verify that a serial assertion request genuinely originates from that device.
 
