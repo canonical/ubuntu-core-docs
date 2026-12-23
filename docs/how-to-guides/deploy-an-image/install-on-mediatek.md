@@ -5,7 +5,7 @@ myst:
 ---
 
 (ref-install-on-mediatek_install-a-pre-built-ubuntu-core-image-on-a-mediatek-genio-device)=
-# Install a pre-built Ubuntu Core image on a MediaTek Genio Device
+# Install a pre-built Ubuntu Core image on a MediaTek Genio device
 
 Pre-built images are ideal for exploration and experimentation of Ubuntu Core, but they are not intended for deployment or use at scale. They include snaps to provide an onboarding and evaluation experience, alongside an SSH connection, and these are unlikely to be required in your own Ubuntu Core deployment.
 
@@ -23,29 +23,29 @@ To write an image:
 - Internet connectivity
 - 10GB of free storage space
 - A microUSB cable for UART
-- Another microUSB cable (For 350/510/700) or Type-C cable (For 720/520/1200) to connect the flash interface
+- Another microUSB cable (for 350/510/700) or Type-C cable (for 720/520/1200) to connect the flash interface
 - An {ref}`Ubuntu SSO account with associated SSH keys <how-to-guides-manage-ubuntu-core-use-ubuntu-one-ssh>`.
 
 The target device:
 
 - A [MediaTek Genio](https://www.mediatek.com/products/iot/genio-iot) device
-- A 12V AC power adapter (Should be in the EVK package)
+- A 12V AC power adapter (should be in the EVK package)
 
-A pre-built Ubuntu Core image does not use a username and password to login to the system. It instead uses SSH and your public SSH key, which is uploaded to your Ubuntu One account. This is handled by the console-conf snap bundled in pre-built test images. SSH is otherwise not a requirement for Ubuntu Core images. See Connect to Ubuntu Core with SSH for further details.
+A pre-built Ubuntu Core image does not use a username and password to login to the system. It instead uses SSH and your public SSH key, which is uploaded to your Ubuntu One account. This is handled by the console-conf snap bundled in pre-built test images. SSH is otherwise not a requirement for Ubuntu Core images. See {ref}`Connect to Ubuntu Core with SSH <how-to-guides-manage-ubuntu-core-use-ubuntu-one-ssh>` for further details.
 
 ## Prepare genio-tools
-   
+
 [Genio tools](https://gitlab.com/mediatek/aiot/bsp/genio-tools) are a set of tools to flash, control or configure MediaTek boards, and in particular, Genio evaluation kits. Genio tools can be installed as follows:
 
-Install genio-tool from the snap:
+Install genio-tools from the snap:
 
-```
+```bash
 sudo snap install genio-tools
 ```
 
 Enable udev rules:
 
-```
+```bash
 eval "$(snap run genio-tools.udev-script)"
 ```
 
@@ -55,19 +55,17 @@ You may need to log out and log in as the current user to gain the new group per
 
 ## Ubuntu Core image
 
-Download the MediaTek Genio Ubuntu Core image from the following location:</br>
+Download the MediaTek Genio Ubuntu Core image from one of the following locations:
 
+`````{tab-set}
+````{tab-item} Ubuntu Core 24
+[genio-core-noble-emmc-20260526-44.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-core-24/genio-core-noble-emmc-20260526-44.tar.xz)
+````
 
- `````{tab-set}
-  ````{tab-item} Ubuntu Core 24
- [genio-core-noble-emmc-20260526-44.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-core-24/genio-core-noble-emmc-20260526-44.tar.xz)
-  ````
-
-  ````{tab-item} Ubuntu Core 22
- [genio-core-22-20250423-201.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-core-22/genio-core-22-20250423-201.tar.xz)
-  ````
-  `````
-
+````{tab-item} Ubuntu Core 22
+[genio-core-22-20250423-201.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-core-22/genio-core-22-20250423-201.tar.xz)
+````
+`````
 
 ## Boot firmware
 
@@ -75,14 +73,14 @@ Download the MediaTek Genio Ubuntu Core image from the following location:</br>
 ````{tab-item} Ubuntu Core 24
 Boot firmware is a series of files used to boot the operating system. Choose your firmware according to your device model:
 
-   |Device Model|Link|
-   |---|---|
-   |Genio 720 EVK|[genio-g720-evk-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g720-evk-boot-assets-20260506-50.tar.xz)|
-   |Genio 520 EVK|[genio-g520-evk-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g520-evk-boot-assets-20260506-50.tar.xz)|
-   |Genio 1200 EVK|[genio-g1200-evk-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g1200-evk-boot-assets-20260506-50.tar.xz)|
-   |Genio 700 EVK|[genio-g700-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g700-boot-assets-20260506-50.tar.xz)|
-   |Genio 510 EVK|[genio-g510-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g510-boot-assets-20260506-50.tar.xz)|
-   |Genio 350 EVK|[genio-g350-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g350-boot-assets-20260506-50.tar.xz)|
+| Device model | Link |
+|--------------|------|
+| Genio 720 EVK | [genio-g720-evk-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g720-evk-boot-assets-20260506-50.tar.xz) |
+| Genio 520 EVK | [genio-g520-evk-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g520-evk-boot-assets-20260506-50.tar.xz) |
+| Genio 1200 EVK | [genio-g1200-evk-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g1200-evk-boot-assets-20260506-50.tar.xz) |
+| Genio 700 EVK | [genio-g700-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g700-boot-assets-20260506-50.tar.xz) |
+| Genio 510 EVK | [genio-g510-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g510-boot-assets-20260506-50.tar.xz) |
+| Genio 350 EVK | [genio-g350-boot-assets-20260506-50.tar.xz](https://people.canonical.com/~platform/images/mediatek/ubuntu-server-24.04/genio-g350-boot-assets-20260506-50.tar.xz) |
 
 Extract all the files from the download archive, replacing the archive name (genio-g720-evk-boot-assets-20260506-50.tar.xz) with the name of the file you specifically downloaded.
 
@@ -93,6 +91,7 @@ tar -xf genio-core-noble-emmc-20260526-44.tar.xz
 ```
 
 Next, extract the downloaded boot assets into the same directory:
+
 ```bash
 tar -xf genio-g720-evk-boot-assets-20260506-50.tar.xz --strip-components=1 -C genio-core-noble-emmc-20260526-44
 ```
@@ -116,12 +115,12 @@ total 644376
 ````{tab-item} Ubuntu Core 22
 Boot firmware is a series of files used to boot the operating system. Choose your firmware according to your device model:
 
-   |Device Model|Link|
-   |---|---|
-   |Genio 1200 EVK|[ubuntu-boot-firmware-genio-1200-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-1200-evk-v24.1-ubuntu1.tar.gz)|
-   |Genio 700 EVK|[ubuntu-boot-firmware-genio-700-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-700-evk-v24.1-ubuntu1.tar.gz)|
-   |Genio 510 EVK|[ubuntu-boot-firmware-genio-510-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-510-evk-v24.1-ubuntu1.tar.gz)|
-   |Genio 350 EVK|[ubuntu-boot-firmware-genio-350-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-350-evk-v24.1-ubuntu1.tar.gz)|
+| Device model | Link |
+|--------------|------|
+| Genio 1200 EVK | [ubuntu-boot-firmware-genio-1200-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-1200-evk-v24.1-ubuntu1.tar.gz) |
+| Genio 700 EVK | [ubuntu-boot-firmware-genio-700-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-700-evk-v24.1-ubuntu1.tar.gz) |
+| Genio 510 EVK | [ubuntu-boot-firmware-genio-510-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-510-evk-v24.1-ubuntu1.tar.gz) |
+| Genio 350 EVK | [ubuntu-boot-firmware-genio-350-evk-v24.1-ubuntu1.tar.gz](https://download.mediatek.com/iot/download/ubuntu/boot-firmware/v24.1/ubuntu-boot-firmware-genio-350-evk-v24.1-ubuntu1.tar.gz) |
 
 Extract all the files from the download archive, replacing the archive name (ubuntu-boot-firmware-genio-1200-evk-v24.1-ubuntu1.tar.gz) with the name of the file you specifically downloaded:
 
@@ -166,11 +165,11 @@ genio-tools.genio-flash -e ethaddr="02:00:00:12:34:56"
 
 ```{attention}
 02:00:00:12:34:56 is just an example MAC address. If this is only for testing, you may replace the digits in the '12:34:56' portion with random hexadecimal digits. Please note that devices with identical MAC addresses on the same network will be unable to access the network properly.
- ```
+```
 
 Wait until you see the following output from genio-tools:
 
-```
+```text
  Genio Tools: v1.7.0
  Ubuntu Image:
          edition:  Ubuntu classic/core images
@@ -179,38 +178,38 @@ Wait until you see the following output from genio-tools:
  You can now manually reset the board into DOWNLOAD mode.
  
  INFO:root:Continue flashing...
- ```
+```
 
-Now connect the USB Type-C cable between your host and the USB Type-C port labelled  _Image Download_ port on your device. Refer to the following images to locate the port:
+Now connect the USB cable between your host and the USB port labelled _Image Download_ on your device. Refer to the following images to locate the port:
 
-  `````{tab-set}
+`````{tab-set}
 
-  ````{tab-item} Genio 720/520 EVK
+````{tab-item} Genio 720/520 EVK
 
- ![Genio_720_520_EVK ports](./g720-g520-ports.png)
-  ````
+![Genio_720_520_EVK ports](./g720-g520-ports.png)
+````
 
-  ````{tab-item} Genio 1200 EVK
+````{tab-item} Genio 1200 EVK
 
- ![Genio_1200_EVK ports](./g1200-ports.jpg)
-  ````
+![Genio_1200_EVK ports](./g1200-ports.jpg)
+````
 
-  ````{tab-item} Genio 700/510 EVK
+````{tab-item} Genio 700/510 EVK
 
- ![Genio_700_510_EVK ports](./g700-g510-ports.png)
-  ````
+![Genio_700_510_EVK ports](./g700-g510-ports.png)
+````
 
-  ````{tab-item} Genio 350 EVK
+````{tab-item} Genio 350 EVK
 
- ![Genio_350_EVK ports](https://assets.ubuntu.com/v1/d227da4c-hw_evk_g350-evk_ports.png)
-  ````
-   `````
+![Genio_350_EVK ports](https://assets.ubuntu.com/v1/d227da4c-hw_evk_g350-evk_ports.png)
+````
+
+`````
 
 Next, hold the **Download** button on the device and press **Reset**.
 
-Wait until you see the following output from genio-tool before releasing the **Download** button:
+Wait until you see the following output from genio-tools before releasing the **Download** button:
 
-      
 ```text
 Looking for MediaTek SoC matching USB device 0e8d:0003
 Opening /dev/ttyACM0 using baudrate=115200
@@ -223,7 +222,7 @@ Erasing 'mmc0'
 ```
 
 The device will now start flashing the Ubuntu Core image. When this completes, genio-tools will output the following and exit:
-    
+
 ```text
 ...
 Finished. Total time: 2.449s
@@ -235,7 +234,7 @@ Finished. Total time: 0.252s
 
 With the image flashed, connect the USB cable to the UART0 port of the device. This will create a new `ttyUSB*` device under the `/dev/` directory on your host system, such as `/dev/ttyUSB0`, which can be used to open a serial connection to your Genio.
 
-The baud rate for the serial connection is 921600, and you can use your preferred serial console client to communicate with the new `ttyUSB*` device. For example, 
+The baud rate for the serial connection is 921600, and you can use your preferred serial console client to communicate with the new `ttyUSB*` device. For example,
 
 ```bash
 tio -b 921600 /dev/ttyUSB0
@@ -313,7 +312,7 @@ This is the final step before completing the Ubuntu Core setup and you simply ne
 
 ![Add Ubuntu SSO email](https://assets.ubuntu.com/v1/b3a33588-b3a3358817541057242e99b2c65452405b4f0fec.png)
 
-As mentioned earlier,  your account is used to link its registered SSH keys to the new device deployment and allow you to connect without any further device configuration.
+As mentioned earlier, your account is used to link its registered SSH keys to the new device deployment and allow you to connect without any further device configuration.
 
 With your username registered across the network, you will see a message similar to the following:
 
